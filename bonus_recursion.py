@@ -36,6 +36,10 @@ def factorial(n):
     #     return 1
     # return n * factorial(n - 1)
     pass
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)     
+
 
 
 def countdown(n):
@@ -58,6 +62,11 @@ def countdown(n):
     # Base case: if n is 0, print "Blastoff!" and return
     # Recursive case: print n, then call countdown(n-1)
     pass
+    if n <= 0:
+        print("Blastoff!")
+        return
+    print(n)
+    countdown(n - 1)    
 
 
 def sum_list(numbers):
@@ -83,6 +92,10 @@ def sum_list(numbers):
     #     return 0
     # return numbers[0] + sum_list(numbers[1:])
     pass
+    if not numbers:  # empty list
+        return 0
+    return numbers[0] + sum_list(numbers[1:])   
+
 
 
 def fibonacci(n):
@@ -109,6 +122,11 @@ def fibonacci(n):
     # Base cases: if n is 0, return 0; if n is 1, return 1
     # Recursive case: return fibonacci(n-1) + fibonacci(n-2)
     pass
+    if n == 0:
+        return 0
+    if n == 1:
+        return 1
+    return fibonacci(n - 1) + fibonacci(n - 2)  
 
 
 def power(base, exponent):
@@ -132,6 +150,10 @@ def power(base, exponent):
     # Base case: if exponent is 0, return 1
     # Recursive case: return base * power(base, exponent-1)
     pass
+    if exponent == 0:
+        return 1
+    return base * power(base, exponent - 1) 
+
 
 
 def reverse_string(text):
@@ -157,6 +179,9 @@ def reverse_string(text):
     #     return text
     # return text[-1] + reverse_string(text[:-1])
     pass
+    if len(text) <= 1:
+        return text
+    return text[-1] + reverse_string(text[:-1]) 
 
 
 def count_down_list(n):
@@ -177,6 +202,9 @@ def count_down_list(n):
     # Base case: if n is 0, return empty list
     # Recursive case: return [n] + count_down_list(n-1)
     pass
+    if n <= 0:
+        return []
+    return [n] + count_down_list(n - 1)     
 
 
 def flatten_list(nested_list):
@@ -208,6 +236,13 @@ def flatten_list(nested_list):
     #         result.append(item)
     # return result
     pass
+    result = []
+    for item in nested_list:        
+        if isinstance(item, list):
+            result.extend(flatten_list(item))
+        else:
+            result.append(item)
+    return result
 
 
 # Test cases
